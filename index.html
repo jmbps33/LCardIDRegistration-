@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Loyalty Card ID Registration + Admin Portal + Half-Letter Landscape Claim Stub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-800 text-white">
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <!-- Access Gate -->
+    <div id="gate" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur flex items-center justify-center p-6">
+      <div class="w-full max-w-md bg-white/10 border border-white/10 rounded-2xl p-6 md:p-8 text-center">
+        <div class="mx-auto w-12 h-12 rounded-full bg-rose-500/20 text-rose-200 flex items-center justify-center mb-4">!</div>
+        <h2 class="text-2xl font-semibold">ADMIN / BUSINESS OWNER ONLY</h2>
+        <p class="text-indigo-200 mt-2">By continuing, you confirm you are authorized to register customers on their behalf.</p>
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <button id="confirmAdmin" class="rounded-xl px-5 py-3 bg-emerald-500 hover:bg-emerald-600 text-white transition">I AM AUTHORIZED</button>
+          <button id="exitPage" class="rounded-xl px-5 py-3 bg-white/10 hover:bg-white/20 text-white transition">EXIT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">Loyalty Card ID Registration</h1>
+          <p class="text-indigo-200 mt-2">ADMIN/BUSINESS OWNER USE ONLY. ALL INPUTS ARE CAPITAL LETTERS.</p>
+        </div>
+        <span class="inline-flex items-center whitespace-nowrap rounded-full bg-rose-500/20 text-rose-100 px-4 py-2 text-xs font-semibold ring-1 ring-rose-400/40">ADMIN / BUSINESS OWNER ONLY</span>
+      </div>
+    </header>
+
+    <!-- Top Tabs -->
+    <div class="mb-6 flex items-center gap-2">
+      <button id="tabRegistration" class="tab-btn rounded-xl px-4 py-2 bg-white/10 hover:bg-white/20 text-white transition ring-1 ring-white/10">Registration</button>
+      <button id="tabAdmin" class="tab-btn rounded-xl px-4 py-2 bg-white/5 hover:bg-white/15 text-white transition ring-1 ring-white/10">Admin Portal</button>
+    </div>
+
+    <!-- REGISTRATION -->
+    <section id="registrationSection">
+      <!-- Stepper -->
+      <nav aria-label="Progress" class="mb-6">
+        <ol class="grid grid-cols-4 gap-3">
+          <li class="step-pill flex items-center gap-3 rounded-xl px-4 py-3 bg-white/10 border border-white/10">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center bg-indigo-500 text-white font-bold">1</div>
+            <div>
+              <div class="text-sm text-indigo-200">Step 1</div>
+              <div class="font-medium">Details</div>
+            </div>
+          </li>
+          <li class="step-pill flex items-center gap-3 rounded-xl px-4 py-3 bg-white/5 border border-white/10">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center bg-white/20 text-white font-bold">2</div>
+            <div>
+              <div class="text-sm text-indigo-200">Step 2</div>
+              <div class="font-medium">Photo</div>
+            </div>
+          </li>
+          <li class="step-pill flex items-center gap-3 rounded-xl px-4 py-3 bg-white/5 border border-white/10">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center bg-white/20 text-white font-bold">3</div>
+            <div>
+              <div class="text-sm text-indigo-200">Step 3</div>
+              <div class="font-medium">Signature</div>
+            </div>
+          </li>
+          <li class="step-pill flex items-center gap-3 rounded-xl px-4 py-3 bg-white/5 border border-white/10">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center bg-white/20 text-white font-bold">4</div>
+            <div>
+              <div class="text-sm text-indigo-200">Step 4</div>
+              <div class="font-medium">Submit</div>
+            </div>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Form Card -->
+      <section id="formCard" class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+        <div class="p-6 md:p-8">
+          <form id="regForm" class="space-y-6">
+            <!-- STEP 1: DETAILS -->
+            <div class="step active" data-step="1">
+              <h2 class="text-2xl font-semibold mb-1">Your Details</h2>
+              <p class="text-indigo-200 mb-6">Enter details. These appear on the Claim Stub.</p>
+
+              <div class="grid md:grid-cols-2 gap-5">
+                <div class="md:col-span-2">
+                  <label class="block text-sm text-indigo-200 mb-2">Full Name <span class="text-rose-300">*</span></label>
+                  <input id="fullName" type="text" placeholder="E.G., ALEX JOHNSON" class="w-full rounded-xl bg-white/90 text-slate-900 px-4 py-3 outline-none focus:ring-4 focus:ring-indigo-400/40 uppercase" oninput="this.value=this.value.toUpperCase()" required />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-sm text-indigo-200 mb-2">Address <span class="text-rose-300">*</span></label>
+                  <input id="address" type="text" placeholder="E.G., 123 SEASIDE AVE, CITY" class="w-full rounded-xl bg-white/90 text-slate-900 px-4 py-3 outline-none focus:ring-4 focus:ring-indigo-400/40 uppercase" oninput="this.value=this.value.toUpperCase()" required />
+                </div>
+                <div>
+                  <label class="block text-sm text-indigo-200 mb-2">Contact (optional)</label>
+                  <input id="contact" type="tel" placeholder="OPTIONAL" class="w-full rounded-xl bg-white/90 text-slate-900 px-4 py-3 outline-none focus:ring-4 focus:ring-indigo-400/40 uppercase" oninput="this.value=this.value.toUpperCase()" />
+                </div>
+                <div>
+                  <label class="block text-sm text-indigo-200 mb-2">Email (optional)</label>
+                  <input id="email" type="email" placeholder="OPTIONAL" class="w-full rounded-xl bg-white/90 text-slate-900 px-4 py-3 outline-none focus:ring-4 focus:ring-indigo-400/40 uppercase" oninput="this.value=this.value.toUpperCase()" />
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: PHOTO -->
+            <div class="step" data-step="2">
+              <h2 class="text-2xl font-semibold mb-1">Upload Photo</h2>
+              <p class="text-indigo-200 mb-6"><span class="font-semibold text-white">WHITE BACKGROUND REQUIRED.</span> Add a clear, front-facing photo.</p>
+
+              <div class="grid md:grid-cols-2 gap-6 items-start">
+                <div class="space-y-4">
+                  <label class="block text-sm text-indigo-200 mb-2">Choose an image <span class="text-rose-300">*</span></label>
+                  <input id="photoInput" type="file" accept="image/*" capture="environment" class="w-full rounded-xl bg-white/90 text-slate-900 px-4 py-2 outline-none focus:ring-4 focus:ring-indigo-400/40" />
+                  <div id="bgWarning" class="hidden mt-2 text-amber-200 text-sm">PHOTO SEEMS TO LACK A WHITE BACKGROUND. PLEASE RETAKE WITH A PLAIN WHITE BACKDROP.</div>
+                  <p class="text-sm text-indigo-200">Tip: Square images look best.</p>
+                </div>
+                <div class="flex flex-col items-center gap-3">
+                  <div id="photoBox" class="w-44 h-44 rounded-2xl overflow-hidden ring-4 ring-white/20 bg-white/10 flex items-center justify-center">
+                    <img id="photoPreview" alt="Photo Preview" class="w-full h-full object-cover hidden" />
+                    <div id="photoPlaceholder" class="text-indigo-200 text-sm text-center p-4">
+                      No photo selected
+                      <div class="mt-2 inline-flex items-center gap-2 text-amber-100 bg-amber-500/20 px-2 py-1 rounded">
+                        <span class="w-2 h-2 rounded-full bg-white inline-block"></span>
+                        WHITE BACKGROUND REQUIRED
+                      </div>
+                      <svg class="mx-auto mt-2 w-10 h-10 opacity-70" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M4 5a2 2 0 0 1 2-2h3l1 2h4l1-2h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm2 0v13h16V5h-2.382a1 1 0 0 0-.894.553L17 8H9L7.276 5.553A1 1 0 0 0 6.382 5H6zm8 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: SIGNATURE -->
+            <div class="step" data-step="3">
+              <h2 class="text-2xl font-semibold mb-1">Add Signature</h2>
+              <p class="text-indigo-200 mb-4">Sign inside the box. Use Clear if needed.</p>
+
+              <div class="bg-white rounded-2xl p-4 md:p-6">
+                <div class="border-2 border-slate-300 rounded-xl overflow-hidden relative">
+                  <canvas id="signatureCanvas" class="w-full h-56 md:h-64 bg-white cursor-crosshair"></canvas>
+                </div>
+                <div class="flex gap-3 mt-4">
+                  <button type="button" id="clearSignature" class="rounded-xl px-4 py-2 bg-slate-800 text-white hover:bg-slate-700 transition">Clear</button>
+                  <span class="text-slate-600 text-sm self-center">Sign with your mouse or finger</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: SUBMIT -->
+            <div class="step" data-step="4">
+              <h2 class="text-2xl font-semibold mb-1">Review & Submit</h2>
+              <p class="text-indigo-200 mb-6">Check details. Submitting will generate a Claim Stub and save to Admin Portal on this device.</p>
+
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                  <h3 class="font-medium mb-2">Details</h3>
+                  <div class="text-indigo-200 text-sm leading-relaxed" id="reviewDetails">—</div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                  <h3 class="font-medium mb-2">Photo</h3>
+                  <div class="w-32 h-32 rounded-lg overflow-hidden bg-white/10 ring-2 ring-white/10">
+                    <img id="reviewPhoto" class="w-full h-full object-cover hidden" alt="Photo Review"/>
+                    <div id="reviewPhotoPlaceholder" class="w-full h-full flex items-center justify-center text-indigo-200 text-sm">No photo</div>
+                  </div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                  <h3 class="font-medium mb-2">Signature</h3>
+                  <div class="w-full aspect-[4/3] rounded-lg overflow-hidden bg-white">
+                    <img id="reviewSignature" class="w-full h-full object-contain" alt="Signature Review"/>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 bg-amber-500/15 border border-amber-400/30 text-amber-100 rounded-xl p-4">
+                ADMIN USE ONLY: Collected information must be obtained from valid documents and with consent. This demo stores data locally in your browser.
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" id="prevBtn" class="rounded-xl px-5 py-3 bg-white/10 hover:bg-white/20 text-white transition disabled:opacity-40 disabled:cursor-not-allowed">Back</button>
+              <button type="button" id="nextBtn" class="rounded-xl px-5 py-3 bg-indigo-500 hover:bg-indigo-600 text-white shadow-lg shadow-indigo-900/30 transition">Next</button>
+              <button type="submit" id="submitBtn" class="hidden rounded-xl px-5 py-3 bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-900/30 transition">Submit & Generate Stub</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Claim Stub (Half-Letter Landscape) -->
+      <section id="stubArea" class="hidden mt-8">
+        <div class="flex items-center justify-between mb-4 print-hide">
+          <h2 class="text-2xl font-semibold">Claim Stub</h2>
+          <div class="text-indigo-200">Half‑Letter Landscape (8.5 x 5.5 in)</div>
+        </div>
+
+        <div class="bg-white text-slate-900 rounded-2xl overflow-hidden border border-white/10 shadow-2xl max-w-5xl">
+          <div class="grid grid-cols-12">
+            <div class="col-span-12 md:col-span-3 bg-indigo-50 p-6 md:p-8">
+              <div class="space-y-4">
+                <div class="text-xs uppercase tracking-widest text-indigo-700 font-semibold">Loyalty Program</div>
+                <div class="text-2xl font-bold text-indigo-900">Claim Stub</div>
+                <div class="text-xs text-slate-500">Format</div>
+                <div class="text-sm font-medium">Half‑Letter Landscape</div>
+                <div class="mt-4 rounded-xl border border-indigo-100 p-3 bg-white">
+                  <div class="text-xs text-slate-500">Claim Stub No.</div>
+                  <div id="stubNumber" class="text-xl font-bold text-indigo-700">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-12 md:col-span-9 p-6 md:p-8">
+              <!-- Logo placeholders row -->
+              <div class="flex items-center justify-center md:justify-end gap-3">
+                <div class="w-24 h-14 bg-slate-200 rounded-md flex items-center justify-center text-slate-600 text-xs font-medium ring-1 ring-slate-300 print-hide">LOGO 1</div>
+                <div class="w-24 h-14 bg-slate-200 rounded-md flex items-center justify-center text-slate-600 text-xs font-medium ring-1 ring-slate-300 print-hide">LOGO 2</div>
+              </div>
+
+              <div class="mt-4 grid md:grid-cols-2 gap-5">
+                <div>
+                  <div class="text-xs text-slate-500">Name</div>
+                  <div id="stubName" class="text-lg font-semibold">—</div>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500">Address</div>
+                  <div id="stubAddress" class="text-lg font-semibold">—</div>
+                </div>
+              </div>
+
+
+              <div class="mt-6 bg-indigo-50 text-indigo-900 rounded-xl p-4">
+                <div class="font-medium">Notice</div>
+                <p class="text-sm mt-1 leading-relaxed" id="stubNotice">
+                  PLEASE PRESENT THIS CLAIM STUB TO COLLECT YOUR LOYALTY CARD ID. KEEP THIS SAFE.
+                </p>
+              </div>
+
+              <div class="mt-6 text-xs text-slate-500">Generated on <span id="stubDate">—</span></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between px-6 md:px-8 py-4 bg-slate-100 border-t border-slate-200 print-hide">
+            <div class="text-xs text-slate-500">Stub preview sized for screen; printing uses half‑letter landscape.</div>
+            <div class="flex gap-3">
+              <button class="no-print rounded-xl px-4 py-2 bg-slate-900 text-white hover:bg-slate-800 transition" onclick="window.print()">Print Stub</button>
+              <button id="downloadStub" class="no-print rounded-xl px-4 py-2 bg-indigo-600 text-white hover:bg-indigo-700 transition">Download Image</button>
+              <button id="newReg" class="no-print rounded-xl px-4 py-2 bg-white text-slate-900 ring-1 ring-slate-300 hover:bg-slate-50 transition">Start New Registration</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-indigo-200 mt-3 text-sm print-hide">Admin note: Verify identity documents before issuing the card. Use Print and choose Half‑Letter Landscape.</p>
+      </section>
+    </section>
+
+    <!-- ADMIN PORTAL -->
+    <section id="adminSection" class="hidden">
+      <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+        <div class="p-6 md:p-8">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <h2 class="text-2xl font-semibold">Admin Portal</h2>
+              <p class="text-indigo-200 mt-1 text-sm">View submitted applications. Data is stored locally in your browser (demo only).</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="searchBox" type="text" placeholder="SEARCH NAME, ADDRESS, NUMBER" class="uppercase rounded-xl bg-white/90 text-slate-900 px-4 py-2 outline-none focus:ring-4 focus:ring-indigo-400/40" oninput="this.value=this.value.toUpperCase()">
+              <button id="refreshList" class="rounded-xl px-4 py-2 bg-white/10 hover:bg-white/20 text-white transition">Refresh</button>
+              <button id="clearAll" class="rounded-xl px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white transition">Clear All</button>
+            </div>
+          </div>
+
+          <div class="mt-6 overflow-x-auto">
+            <table class="w-full text-left border-separate border-spacing-y-2">
+              <thead>
+                <tr class="text-indigo-200 text-sm">
+                  <th class="px-3 py-2">CLAIM NO.</th>
+                  <th class="px-3 py-2">PHOTO</th>
+                  <th class="px-3 py-2">SIGNATURE</th>
+                  <th class="px-3 py-2">NAME</th>
+                  <th class="px-3 py-2">ADDRESS</th>
+                  <th class="px-3 py-2">CONTACT</th>
+                  <th class="px-3 py-2">EMAIL</th>
+                  <th class="px-3 py-2">DATE</th>
+                  <th class="px-3 py-2">STATUS</th>
+                  <th class="px-3 py-2 text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="appsTbody">
+                <!-- rows injected -->
+              </tbody>
+            </table>
+            <div id="emptyState" class="hidden text-indigo-200 text-sm mt-4">No applications yet. Submit one from the Registration tab.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur flex items-center justify-center p-6">
+      <div class="w-full max-w-3xl bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden">
+        <div class="px-6 py-4 flex items-center justify-between bg-slate-100">
+          <div>
+            <div class="text-xs text-slate-500">Claim Stub No.</div>
+            <div id="mClaimNo" class="text-xl font-bold">—</div>
+          </div>
+          <button id="closeModal" class="rounded-xl px-3 py-2 bg-slate-900 text-white hover:bg-slate-800 transition">Close</button>
+        </div>
+
+        <div class="p-6 grid md:grid-cols-3 gap-6">
+          <div class="md:col-span-2 space-y-3">
+            <div>
+              <div class="text-xs text-slate-500">Name</div>
+              <div id="mName" class="text-lg font-semibold">—</div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500">Address</div>
+              <div id="mAddress" class="text-lg font-semibold">—</div>
+            </div>
+            <div class="text-xs text-slate-500">Generated on <span id="mDate">—</span></div>
+            <div class="mt-4 bg-indigo-50 rounded-xl p-4">
+              <div class="font-medium">Notice</div>
+              <p class="text-sm mt-1 leading-relaxed">PLEASE PRESENT THIS CLAIM STUB TO COLLECT YOUR LOYALTY CARD ID. KEEP THIS SAFE.</p>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="w-36 h-36 rounded-xl overflow-hidden ring-2 ring-indigo-100 bg-slate-100 mx-auto">
+              <img id="mPhoto" class="w-full h-full object-cover" alt="Photo"/>
+            </div>
+            <div class="h-24 bg-white rounded-lg ring-1 ring-slate-200 flex items-center justify-center p-2">
+              <img id="mSign" alt="Signature" class="max-h-20 object-contain" />
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+          <div class="text-xs text-slate-500">ADMIN ACTIONS</div>
+          <div class="flex gap-2">
+            <button id="mOpenStub" class="rounded-xl px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white transition">Open Stub</button>
+            <button id="mDelete" class="rounded-xl px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white transition">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script></body>
+</html>

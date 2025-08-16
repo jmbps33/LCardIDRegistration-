@@ -1,0 +1,11 @@
+.step { display: none; }
+    .step.active { display: block; }
+    #signatureCanvas { touch-action: none; }
+    @media print {
+      @page { size: 8.5in 5.5in; margin: 8mm; }
+      body * { visibility: hidden !important; }
+      #stubArea, #stubArea * { visibility: visible !important; }
+      #stubArea { position: absolute; inset: 0; margin: 0; }
+      .no-print { display: none !important; }
+      .print-hide { display: none !important; }
+    }
